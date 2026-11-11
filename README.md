@@ -71,3 +71,9 @@ The presenter notes distinguish the SDK bindings from the shared underlying Copi
 The final slide, after the five field notes, uses Three.js low-poly models on a physical four-column Wardley-inspired map. It shows the compiler and managed-memory evolution, a custom harness, the **software factory in Genesis today**, and a **red dashed prediction** toward a few mainstream products (not automatically commodities).
 
 It plays its four beats automatically, with pause, replay and next-beat controls. Reduced-motion settings show the complete map. Source: `dist/wardley-scene.js`, included by `dist/app.js`. The standalone export builder also inlines this scene so `dist/presentation.html` continues to work offline.
+
+## Reusable GitHub Copilot presentation skills
+
+This repository now includes two project-scoped Agent Skills that colleagues can reuse: **[Presentation Story Architect](.github/skills/presentation-story-architect/SKILL.md)** (interview, argument, headlines, critique, research, storyboard) and **[Three.js Presentation Studio](.github/skills/threejs-presentation-studio/SKILL.md)** (visual direction, meaningful 3D scenes, interactions, accessibility and standalone HTML).
+
+Start with **[the practical guide](docs/PRESENTATION-SKILLS.md)** for example Copilot prompts, the handoff between the two skills, and instructions for copying them to another repository. The visual style is intentionally configurable; this deck's paper-like low-poly design is only one reference implementation.
