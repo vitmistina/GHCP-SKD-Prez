@@ -1,7 +1,7 @@
 # Presentation storyboard: Climbing the delegation staircase
 
 > Canonical editable narrative for both the story architect and the Three.js studio.
-> Slide IDs are stable. S01–S14 map to the current deck in `dist/app.js` (deck index + 1). S15–S18 are new.
+> Slide IDs are stable. S01–S14 map to the current deck in `dist/app.js` (deck index + 1). S15–S19 are new.
 
 ## Brief
 - **Audience / prior knowledge:** Two tracks. *Architecture* (today): enterprise architects who know abstraction trade-offs and governance, but have not used agent SDKs much. *Engineering*: developers who will build with the SDK.
@@ -204,12 +204,27 @@
 - **Qualification / counterargument:** "Scary" is the speaker's honest position, not a risk assessment. What we must own on this rung: the goal, the boundary, the evidence of done, and the decision to stop.
 - **Proposed visual intent:** A callback to the S01 staircase. The rungs are labeled with what we delegated: arithmetic → translation → memory → actions → **tool invention**. On the top step, the small figure is building the next step by itself. The new step is unfinished and slightly wobbly.
 - **Interaction / animation intent:** The camera climbs the staircase rung by rung. Each rung shows "delegated / still owned". At the top, the figure places a block, and the step wobbles once.
-- **Speaker notes / transition:** "ENIAC did not invent its procedure. FORTRAN did not invent the algorithm. Apollo 13's crew did not design the adapter. Our agents now do all three. And who builds the factory for this?"
+- **Speaker notes / transition:** "ENIAC did not invent its procedure. FORTRAN did not invent the algorithm. Apollo 13's crew did not design the adapter. Our agents now do all three. It can build anything. Should it run everything?"
 - **Approx. time:** arch 1:30 · eng 1:30
 - **Status:** IMPLEMENTED
 
-### S14 | The factory is still hand-built
+### S19 | Two steps forward, one step back
 - **Order:** 18
+- **Track:** both
+- **Section / role:** Where this leads / counterweight
+- **Assertion (one sentence):** The harness is tempting because it can do much of what a simple script does, but for a known, repeated job a deterministic script is cheaper, faster and repeatable, so routing that job through the agent is a step back.
+- **Audience question answered:** If the agent can do everything, should it run everything?
+- **Evidence or demo:** Speaker's architectural position; the drawing uses relative bars, not measurements.
+- **Epistemic status:** INTERPRETATION
+- **Qualification / counterargument:** The harness is the right choice for new, fuzzy or one-off work. Rule of thumb: when a job becomes repeatable, have the agent write the script, then run the script.
+- **Proposed visual intent:** "A harness to crack a nut." On the left, the full harness loop (model, context, tools, permissions, feedback) spins around a small nut; token and time bars grow tall before it cracks. On the right, a 5-line script cracks the same nut at once with almost no cost. Then three nightly runs: the script gives the same result each time; the harness takes another path and needs checking.
+- **Interaction / animation intent:** Four step clicks: the job, the harness run, the script run, three nightly runs. Reduced motion: the final state.
+- **Speaker notes / transition:** "This is one of the two-steps-forward, one-step-back moments. So who builds the factory that gets this balance right?"
+- **Approx. time:** arch 1:00 · eng 1:00
+- **Status:** IMPLEMENTED
+
+### S14 | The factory is still hand-built
+- **Order:** 19
 - **Track:** both
 - **Section / role:** Where this leads / closing
 - **Assertion (one sentence):** My prediction: we have a short window to build our own software factories before a few mainstream products package the common patterns.
@@ -232,3 +247,4 @@
 ## Revision log
 - 2026-12-07: Added S15 (Apollo 13), S16 (self-built tools widen uncertainty), S17 (pressure / bulldozer), S18 (new rung). Defined the architecture track (~14:30): S04, S07, S10 and S13 are engineering only; S02, S03, S05 and S09 are brief. Reframed Apollo 13: Houston designed the adapter, the crew built it, so it is the bridge rung. Verified both incident sources.
 - 2026-12-07: Implemented S15–S18 in `dist/agentic-scenes.js` and the ARCH/ENG track switch (`?track=arch` or T).
+- 2026-12-07: Added S19 "Two steps forward, one step back" (do not make the agent the script) after S18, on both tracks. The architecture track is now ~15:00.

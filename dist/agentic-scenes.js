@@ -1,4 +1,4 @@
-// Four presenter-paced scenes for the "agents build their own tools" arc.
+// Five presenter-paced scenes for the "agents build their own tools" arc.
 // Each scene plays one beat, then waits for nextBeat(). All are illustrative models, not simulations.
 
 function beats(ends,reduced){
@@ -212,6 +212,68 @@ export function createRungScene({THREE,root,box,mesh,line,ball,textSprite,reduce
   slab.position.lerpVectors(new THREE.Vector3(fig.position.x+.3,fig.position.y+.7,0),slab.userData.base,place);
   slab.scale.setScalar(Math.max(.001,.4+.6*place));
   slab.rotation.z=place>.99&&!reduced?Math.sin(clock*2.2)*.035:0;
+ };
+ animate(0);
+ return api(b,animate,setLabel,labels);
+}
+
+// S19 · A harness to crack a nut: the same small job, run by the full agent loop and by a 5-line script.
+export function createNutScene({THREE,root,box,mesh,line,ball,textSprite,reduced,ink,paper,blue,green,gold,orange,setLabel}){
+ const ends=[2,7.5,10,14],b=beats(ends,reduced);
+ const labels=['One small, known job · e.g. reformat yesterday’s CSV','Harness: plan → call tools → check → repeat · tokens ↑ time ↑','Script: 5 lines · no tokens · done at once','Every night: the script repeats; the harness must be checked again'];
+ const floorY=-1.84,hx=-.75,sx=2.35,nz=.75,rx=1.05,ry=.78;
+ box(7.0,.1,3.4,0xe6e0d2,0,-1.9,0);
+ // A hex nut made of two halves, so it can crack.
+ const nut=x=>{
+  const g=new THREE.Group();g.position.set(x,floorY+.08,nz);root.add(g);
+  const halves=[0,Math.PI].map(start=>mesh(new THREE.CylinderGeometry(.22,.22,.14,6,1,false,start,Math.PI),0x9c7a4e,0,0,0,g));
+  return {g,crack(k){halves.forEach((h,i)=>{const s=i?1:-1;h.position.set(s*k*.16,k*.04,0);h.rotation.z=-s*k*.45})}};
+ };
+ const nuts=[nut(hx),nut(sx)];
+ // The harness: model in the middle, four parts around it, a token orbiting the loop.
+ const loop=new THREE.Group();loop.position.set(hx,-.35,0);root.add(loop);
+ const model=ball(.3,gold,0,0,0,loop);
+ textSprite('model',hx,-.3,.4,.28);
+ const parts=['context','tools','permissions','feedback'].map((t,i)=>{
+  const a=i*Math.PI/2,x=Math.cos(a)*.82,y=Math.sin(a)*.6;
+  const p=box(.7,.26,.26,[blue,green,paper,orange][i],x,y,0,loop);
+  textSprite(t,hx+x,-.35+y+.03,.3,.27);
+  return p;
+ });
+ const ring=[];for(let i=0;i<=64;i++){const a=i/64*Math.PI*2;ring.push([hx+Math.cos(a)*rx,-.35+Math.sin(a)*ry,-.25])}line(ring,0xaaa78d);
+ const token=ball(.09,orange);
+ textSprite('HARNESS',hx,.68,0,.34);
+ // The script: a small card and a press.
+ box(.9,.62,.06,paper,sx,-.2,0);
+ [.12,.03,-.06,-.15,-.24].forEach((y,i)=>box([.6,.45,.55,.35,.5][i],.03,.02,ink,sx-.08,-.2+y+.1,.04));
+ textSprite('script · 5 lines',sx,.32,0,.3);
+ const press=box(.36,.22,.36,ink,sx,-.95,nz);
+ press.userData.base=press.position.clone();
+ // Relative cost bars: tokens and time, beside each machine.
+ const bar=(x,color,name)=>{const m=box(.16,1,.16,color,x,floorY,.15);textSprite(name,x,floorY+.12,.55,.22,'#74766b');return m};
+ const bars=[bar(hx+1.35,orange,'tokens'),bar(hx+1.75,blue,'time'),bar(sx+.75,orange,'tokens'),bar(sx+1.1,blue,'time')];
+ const setBar=(m,h)=>{h=Math.max(.001,h);m.scale.y=h;m.position.y=floorY+h/2;m.visible=h>.002};
+ // Three nightly runs.
+ const runs=[['run 1 ✓','run 2 ✓ other path','run 3 ? check it'],['run 1 ✓','run 2 ✓ same','run 3 ✓ same']]
+  .map((list,side)=>list.map((t,i)=>textSprite(t,side?sx:hx,1.95-i*.36,0,.3,side?'#5a7a43':'#ae6045')));
+ let clock=0;
+ const animate=dt=>{
+  const t=b.time;if(!reduced)clock+=dt;
+  const k=smooth(t/1.2);nuts.forEach(n=>n.g.scale.setScalar(Math.max(.001,k)));
+  // Harness run.
+  const run=clamp01((t-2)/5),busy=t>2&&t<7.5&&!reduced,a=busy?clock*2.6:Math.PI*.25;
+  token.position.set(hx+Math.cos(a)*rx,-.35+Math.sin(a)*ry,-.25);
+  token.visible=t>2;
+  parts.forEach((p,i)=>p.scale.setScalar(busy&&Math.floor(a/(Math.PI/2))%4===i?1.15:1));
+  model.scale.setScalar(busy?1+Math.sin(clock*6)*.06:1);
+  setBar(bars[0],smooth(run)*2.2);setBar(bars[1],smooth(run)*1.7);
+  nuts[0].crack(smooth((t-6.6)/.7));
+  // Script run.
+  const hit=clamp01((t-8)/.5);
+  press.position.copy(press.userData.base);press.position.y-=Math.sin(hit*Math.PI)*.62;
+  setBar(bars[2],t>8?.04:0);setBar(bars[3],t>8?.06:0);
+  nuts[1].crack(smooth((t-8.25)/.3));
+  runs.forEach(side=>side.forEach((s,i)=>s.visible=t>=10.3+i*1.1));
  };
  animate(0);
  return api(b,animate,setLabel,labels);
