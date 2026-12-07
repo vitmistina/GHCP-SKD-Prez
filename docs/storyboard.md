@@ -241,7 +241,7 @@
 - **Resources:**
   - Video: "RuneScape Bench: MMOs for Agents" — Max Bittker, Recurse Center. https://youtu.be/cNm4zyUtWj0?si=kJdEULbl92xJZp8X
   - Article: "A Visual Guide to Agent Harnesses" — Maarten Grootendorst. https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses?utm_campaign=post&utm_medium=web
-- **Visual:** Two linked screens on a desk: a widescreen monitor with the video's YouTube thumbnail and a play button, and a portrait monitor with a screenshot of the article title and its four-harness diagram (`dist/assets/reading-*.jpg`, captured 2026-12-07).
+- **Visual:** A 3D desk with two monitors. The screenshots are mapped onto the screens as photo textures, the same way as the ENIAC slide but without a projector. A widescreen monitor shows the video's YouTube thumbnail; a portrait monitor shows the article title and its four-harness diagram (`dist/assets/reading-*.jpg`, captured 2026-12-07). The links are in the text panel.
 - **Status:** IMPLEMENTED
 
 ## Research ledger
