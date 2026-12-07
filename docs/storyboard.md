@@ -208,7 +208,7 @@
 - **Approx. time:** arch 1:30 · eng 1:30
 - **Status:** IMPLEMENTED
 
-### S19 | Two steps forward, one step back
+### S19 | Two steps forward, one step back: don't make the agent the script.
 - **Order:** 18
 - **Track:** both
 - **Section / role:** Where this leads / counterweight
