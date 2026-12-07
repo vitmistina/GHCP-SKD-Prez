@@ -99,11 +99,11 @@
 
 ### S07 | Less plumbing. New obligations.
 - **Order:** 8
-- **Track:** eng
+- **Track:** both (in the architecture track it comes straight after S03, the compiler)
 - **Section / role:** A little history / evidence
 - **Assertion (one sentence):** Memory management, objects and remote calls moved work behind interfaces, and each interface came with assumptions.
 - **Epistemic status:** INTERPRETATION
-- **Approx. time:** eng 1:30
+- **Approx. time:** arch 0:45 · eng 1:30
 - **Status:** REVIEWED
 
 ### S08 | One agent. Many plugs.
@@ -262,3 +262,4 @@
 - 2026-12-07: Added S19 "Two steps forward, one step back" (do not make the agent the script) after S18, on both tracks. The architecture track is now ~15:00.
 - 2026-12-07: Hid S09 "Four places to plug in" from the architecture track; it is not relevant to architects. The architecture track is now 14 timed slides, ~14:30.
 - 2026-12-07: Added S20, an untimed, architecture-only "Further reading" slide after the closing argument. It shares the supplied video and harness guide without changing the 15-minute talk.
+- 2026-12-07: Added S07 "Less plumbing. New obligations." to the architecture track, straight after the compiler (0:45). The engineering order is unchanged. The architecture track is now 15 timed slides, ~15:15.
