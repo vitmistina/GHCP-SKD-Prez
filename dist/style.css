@@ -281,3 +281,18 @@ body[data-scene="reading"] .tradeRow{align-items:start;margin-bottom:8px}
 body[data-scene="reading"] .tradeRow span a{font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
 body[data-scene="reading"] .tradeRow span small{display:block;margin-top:3px;color:#74766b;font-size:11px}
 body[data-scene="reading"] #interactive{margin-top:12px}
+body[data-scene="reading"] #world{pointer-events:none}body[data-scene="reading"] #annotation,body[data-scene="reading"] #sceneLabel{display:none}
+.screen{position:absolute;bottom:22vh;display:flex;flex-direction:column;align-items:center;color:var(--ink);text-decoration:none;pointer-events:auto;transition:transform .35s ease}
+.screen:hover,.screen:focus-visible{transform:translateY(-6px)}
+.screen-bezel{position:relative;display:block;width:100%;padding:3.2%;background:#2b302a;border-radius:10px;box-shadow:0 2px 3px #30372e33,0 22px 40px -16px #30372e88}
+.screen-bezel img{display:block;width:100%;height:auto;border-radius:3px}
+.screen-stand{width:16%;height:clamp(14px,3.5vh,34px);background:linear-gradient(#2b302a,#4a5047)}
+.screen-stand:after{content:'';display:block;width:280%;height:6px;margin-left:-90%;margin-top:clamp(14px,3.5vh,34px);background:#2b302a;border-radius:3px 3px 0 0}
+.screen-caption{margin-top:12px;font-size:12px;color:var(--muted);white-space:nowrap}
+.screen-caption b{font:500 26px/1 Caveat,'Comic Sans MS',cursive;color:var(--orange);margin-right:6px}
+.screen-play{position:absolute;left:50%;top:50%;width:64px;height:44px;margin:-22px 0 0 -32px;background:#e4572ee6;border-radius:12px}
+.screen-play:after{content:'';position:absolute;left:26px;top:12px;border:10px solid transparent;border-left:16px solid #fff;border-right:0}
+.screen-video{left:42vw;width:31vw}
+.screen-article{right:5vw;width:min(18vw,calc(52vh*.696))}
+@media(prefers-reduced-motion:no-preference){.screen{animation:place-pin .7s cubic-bezier(.2,.8,.3,1.15) backwards}.screen-article{animation-delay:.2s}}
+@media(max-width:800px){body[data-scene="reading"] #places{inset:10% 4% auto;height:auto;display:flex;gap:6%;align-items:flex-end;justify-content:center}.screen{position:relative;left:auto;right:auto;top:auto;bottom:auto}.screen-video{width:56%}.screen-article{width:26%}.screen-caption{font-size:9px;white-space:normal;text-align:center}.screen-caption b{font-size:16px}.screen-play{transform:scale(.6)}}
