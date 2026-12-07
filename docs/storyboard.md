@@ -118,11 +118,11 @@
 
 ### S09 | Four places to plug in
 - **Order:** 10
-- **Track:** arch:brief
+- **Track:** eng (hidden in the architecture track: tool entry points are not relevant to architects)
 - **Section / role:** In practice / evidence
 - **Assertion (one sentence):** The same agent already appears in tools you use and in your own code.
 - **Epistemic status:** OBSERVATION
-- **Approx. time:** arch 0:30 · eng 2:00
+- **Approx. time:** eng 2:00
 - **Status:** REVIEWED
 
 ### S10 | Context needed a migration
@@ -259,4 +259,5 @@
 - 2026-12-07: Added S15 (Apollo 13), S16 (self-built tools widen uncertainty), S17 (pressure / bulldozer), S18 (new rung). Defined the architecture track (~14:30): S04, S07, S10 and S13 are engineering only; S02, S03, S05 and S09 are brief. Reframed Apollo 13: Houston designed the adapter, the crew built it, so it is the bridge rung. Verified both incident sources.
 - 2026-12-07: Implemented S15–S18 in `dist/agentic-scenes.js` and the ARCH/ENG track switch (`?track=arch` or T).
 - 2026-12-07: Added S19 "Two steps forward, one step back" (do not make the agent the script) after S18, on both tracks. The architecture track is now ~15:00.
+- 2026-12-07: Hid S09 "Four places to plug in" from the architecture track; it is not relevant to architects. The architecture track is now 14 timed slides, ~14:30.
 - 2026-12-07: Added S20, an untimed, architecture-only "Further reading" slide after the closing argument. It shares the supplied video and harness guide without changing the 15-minute talk.

@@ -28,8 +28,8 @@ const allSlides=[
 {tag:'FURTHER READING · ARCHITECTURE',title:'Further<br><em>reading.</em>',desc:'Two resources on agent environments and harness design.',rows:[['VIDEO','<a href="https://youtu.be/cNm4zyUtWj0?si=kJdEULbl92xJZp8X" target="_blank" rel="noopener">RuneScape Bench: MMOs for Agents — Max Bittker</a><small>Recurse Center</small>'],['ARTICLE','<a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses?utm_campaign=post&utm_medium=web" target="_blank" rel="noopener">A Visual Guide to Agent Harnesses</a><small>Maarten Grootendorst</small>']],scene:'reading',label:'two ways to go deeper',annotation:'Keep<br>exploring.',section:'Further reading',note:'Optional resources to share after the talk. This slide is outside the 15-minute architecture timing.'},
 ];
 // Story tracks: 'eng' is the full talk; 'arch' is the ~15 min cut plus an untimed reading slide.
-const plan={stairs:['0:45','1:00'],eniac:['0:20','1:00'],compiler:['0:25','1:00'],crisis:[null,'1:30'],iceberg:['0:30','1:00'],apollo:['1:00','1:30'],apollo13:['1:30','1:30'],layers:[null,'1:30'],powerstrip:['1:15','1:30'],places:['0:30','2:00'],lessons:[null,'3:00'],sdkpaths:['0:45','1:30'],boundaries:['1:30','2:00'],toolsprawl:['1:15','1:30'],maze:['1:15','1:30'],sdkbugs:[null,'1:30'],rung:['1:30','1:30'],nut:['1:00','1:00'],wardley:['1:30','2:00']};
-const briefScenes=new Set(['eniac','compiler','iceberg','places']);
+const plan={stairs:['0:45','1:00'],eniac:['0:20','1:00'],compiler:['0:25','1:00'],crisis:[null,'1:30'],iceberg:['0:30','1:00'],apollo:['1:00','1:30'],apollo13:['1:30','1:30'],layers:[null,'1:30'],powerstrip:['1:15','1:30'],places:[null,'2:00'],lessons:[null,'3:00'],sdkpaths:['0:45','1:30'],boundaries:['1:30','2:00'],toolsprawl:['1:15','1:30'],maze:['1:15','1:30'],sdkbugs:[null,'1:30'],rung:['1:30','1:30'],nut:['1:00','1:00'],wardley:['1:30','2:00']};
+const briefScenes=new Set(['eniac','compiler','iceberg']);
 const track=new URLSearchParams(location.search).get('track')==='arch'?'arch':'eng';
 const inTrack=(t,s)=>s.scene==='reading'?t==='arch':t==='eng'||plan[s.scene]?.[0]!=null;
 const slides=allSlides.filter(s=>inTrack(track,s));
