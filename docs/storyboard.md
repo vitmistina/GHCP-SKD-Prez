@@ -1,7 +1,7 @@
 # Presentation storyboard: Climbing the delegation staircase
 
 > Canonical editable narrative for both the story architect and the Three.js studio.
-> Slide IDs are stable. S01–S14 map to the current deck in `dist/app.js` (deck index + 1). S15–S19 are new.
+> Slide IDs are stable. S01–S14 map to the original deck in `dist/app.js` (deck index + 1). S15–S20 are additions.
 
 ## Brief
 - **Audience / prior knowledge:** Two tracks. *Architecture* (today): enterprise architects who know abstraction trade-offs and governance, but have not used agent SDKs much. *Engineering*: developers who will build with the SDK.
@@ -229,8 +229,19 @@
 - **Section / role:** Where this leads / closing
 - **Assertion (one sentence):** My prediction: we have a short window to build our own software factories before a few mainstream products package the common patterns.
 - **Epistemic status:** PREDICTION
+- **Speaker notes / transition:** After the talk, use the next slide to share the two further-reading resources.
 - **Approx. time:** arch 1:30 · eng 2:00
 - **Status:** REVIEWED
+
+### S20 | Further reading
+- **Order:** 20
+- **Track:** arch only; optional after-talk resource slide, not included in the 15-minute timing
+- **Section / role:** Further reading / handoff
+- **Assertion (one sentence):** These two resources offer further reading on agent environments and harness design.
+- **Resources:**
+  - Video: "RuneScape Bench: MMOs for Agents" — Max Bittker, Recurse Center. https://youtu.be/cNm4zyUtWj0?si=kJdEULbl92xJZp8X
+  - Article: "A Visual Guide to Agent Harnesses" — Maarten Grootendorst. https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses?utm_campaign=post&utm_medium=web
+- **Status:** IMPLEMENTED
 
 ## Research ledger
 | Slide ID | Claim | Source URL and publication date | Confidence | Challenge / TODO |
@@ -248,3 +259,4 @@
 - 2026-12-07: Added S15 (Apollo 13), S16 (self-built tools widen uncertainty), S17 (pressure / bulldozer), S18 (new rung). Defined the architecture track (~14:30): S04, S07, S10 and S13 are engineering only; S02, S03, S05 and S09 are brief. Reframed Apollo 13: Houston designed the adapter, the crew built it, so it is the bridge rung. Verified both incident sources.
 - 2026-12-07: Implemented S15–S18 in `dist/agentic-scenes.js` and the ARCH/ENG track switch (`?track=arch` or T).
 - 2026-12-07: Added S19 "Two steps forward, one step back" (do not make the agent the script) after S18, on both tracks. The architecture track is now ~15:00.
+- 2026-12-07: Added S20, an untimed, architecture-only "Further reading" slide after the closing argument. It shares the supplied video and harness guide without changing the 15-minute talk.
