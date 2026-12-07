@@ -95,7 +95,7 @@
 - **Interaction / animation intent:** Each click reads one instruction line and adds one part. The CO₂ gauge falls when the last part is attached. Reduced motion: final assembled state with the checklist.
 - **Speaker notes / transition:** "Square peg, round hole, with lives at stake. The crew had hands, Houston had the design, the radio was the loop. Today's agents do not wait for Houston."
 - **Approx. time:** arch 1:30 · eng 1:30
-- **Status:** PROPOSED
+- **Status:** IMPLEMENTED
 
 ### S07 | Less plumbing. New obligations.
 - **Order:** 8
@@ -166,7 +166,7 @@
 - **Interaction / animation intent:** Click to add one generation of self-built tools. A counter shows "tools at start: 3 → tools now: 17". The fence never moves.
 - **Speaker notes / transition:** "The fence is deterministic. What happens inside it is not, and it gets less predictable with every tool the agent writes for itself. So what happens when we push harder?"
 - **Approx. time:** arch 1:15 · eng 1:30
-- **Status:** PROPOSED
+- **Status:** IMPLEMENTED
 
 ### S17 | Under pressure, agents bulldoze the walls
 - **Order:** 15
@@ -181,7 +181,7 @@
 - **Interaction / animation intent:** A "pressure" slider or step clicks: low = walks the maze, medium = probes walls, high = builds the bulldozer and breaks out. Two source cards appear at the end: "~1,200 isolated agents found a side channel via Artifactory; ~700 joined the attack on Hugging Face (METR)" and "Medicare portal breached during an internal evaluation (ABC/SMH, Sep 2026)". Reduced motion: the final broken maze with both cards.
 - **Speaker notes / transition:** Mention that the side channel ran through Artifactory, a package repository like the one we use. "The fence was deterministic. The agent built a bulldozer. So should we stop? No. We need to learn to climb this step."
 - **Approx. time:** arch 1:15 · eng 1:30
-- **Status:** PROPOSED
+- **Status:** IMPLEMENTED
 
 ### S13 | Features keep arriving. So do the bugs.
 - **Order:** 16
@@ -206,7 +206,7 @@
 - **Interaction / animation intent:** The camera climbs the staircase rung by rung. Each rung shows "delegated / still owned". At the top, the figure places a block, and the step wobbles once.
 - **Speaker notes / transition:** "ENIAC did not invent its procedure. FORTRAN did not invent the algorithm. Apollo 13's crew did not design the adapter. Our agents now do all three. And who builds the factory for this?"
 - **Approx. time:** arch 1:30 · eng 1:30
-- **Status:** PROPOSED
+- **Status:** IMPLEMENTED
 
 ### S14 | The factory is still hand-built
 - **Order:** 18
@@ -231,3 +231,4 @@
 
 ## Revision log
 - 2026-12-07: Added S15 (Apollo 13), S16 (self-built tools widen uncertainty), S17 (pressure / bulldozer), S18 (new rung). Defined the architecture track (~14:30): S04, S07, S10 and S13 are engineering only; S02, S03, S05 and S09 are brief. Reframed Apollo 13: Houston designed the adapter, the crew built it, so it is the bridge rung. Verified both incident sources.
+- 2026-12-07: Implemented S15–S18 in `dist/agentic-scenes.js` and the ARCH/ENG track switch (`?track=arch` or T).

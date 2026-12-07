@@ -8,11 +8,17 @@ Canonical source for Vít Miština’s illustrated 3D presentation, **Climbing t
 - For development, run `python3 -m http.server 8080 --directory dist`, then open `http://localhost:8080`.
 - Edit `dist/app.js` for slide copy, speaker notes, 3D models and interaction. Edit `dist/style.css` for layout and `dist/index.html` for the shell.
 - Run `python3 build-single.py` after edits to regenerate the standalone HTML. Commit both the editable source and regenerated HTML.
-- JavaScript syntax check: `node --input-type=module --check < dist/app.js`.
+- JavaScript syntax check: `node --input-type=module --check < dist/app.js` (repeat for each scene module, including `dist/agentic-scenes.js`).
 
 ## Controls
 
-Arrow keys / Space: navigate. M: chapter map. N: speaker notes. F: full screen. Drag the illustration to rotate it.
+Arrow keys / Space: navigate. M: chapter map. N: speaker notes. F: full screen. T or the **ARCH/ENG** button: switch story track. Drag the illustration to rotate it.
+
+## Story tracks
+
+The deck has two tracks. **Engineering** (default) shows all 18 slides. **Architecture** (`index.html?track=arch` or `presentation.html?track=arch`) hides the software crisis, the abstraction layers, the field-notes lessons and the SDK-bugs slide, which leaves 14 slides for about 15 minutes. On this track, ENIAC, the compiler, the iceberg and "places" are brief slides: their speaker notes start with "⚡ BRIEF", and every note shows a ⏱ time budget. When you switch tracks, the deck keeps the current slide, or goes to the nearest earlier slide on the new track. See `docs/storyboard.md` for the time plan and sources.
+
+Four agentic slides come from `dist/agentic-scenes.js`: Apollo 13 (Houston designs the CO₂ adapter, the crew builds it), self-built tools (more tools, more uncertainty, through an SDK guardrail), under pressure (an agent builds a bulldozer, drives through the maze walls and makes the scorer report PASS) and the new rung (tool invention). The footer arrow, a clicker or ArrowRight first steps through each scene's beats and then goes to the next slide. With reduced motion, each scene shows its final state. The incidents are cited on the slides (METR, Aug 2026; ABC News, Sep 2026). The maze is a metaphor, not a reconstruction of either incident.
 
 ## Dithering / postprocessing
 

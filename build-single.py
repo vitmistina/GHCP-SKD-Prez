@@ -9,6 +9,8 @@ wardley=(p/'wardley-scene.js').read_text(encoding='utf-8').replace('export funct
 js=js.replace("import { createWardley } from './wardley-scene.js';",wardley)
 sdk_bugs=(p/'sdk-bugs-scene.js').read_text(encoding='utf-8').replace('export function createSdkBugsScene','function createSdkBugsScene',1)
 js=js.replace("import { createSdkBugsScene } from './sdk-bugs-scene.js';",sdk_bugs)
+agentic=(p/'agentic-scenes.js').read_text(encoding='utf-8').replace('export function ','function ')
+js=js.replace("import { createApollo13Scene, createToolSprawlScene, createMazeScene, createRungScene } from './agentic-scenes.js';",agentic)
 js=js.replace("'./three.module.js'","'data:text/javascript;base64,"+base64.b64encode((p/'three.module.js').read_bytes()).decode()+"'")
 js=js.replace('assets/eniac.jpeg','data:image/jpeg;base64,'+base64.b64encode((p/'assets/eniac.jpeg').read_bytes()).decode())
 js=js.replace('assets/hamilton.jpeg','data:image/jpeg;base64,'+base64.b64encode((p/'assets/hamilton.jpeg').read_bytes()).decode())
